@@ -26,6 +26,7 @@ function render(lang, content, key) {
     s.paragraphs.forEach((p) => out.push(p, ''));
     (s.items ?? []).forEach((item) => out.push(`- ${item}`));
     if (s.items?.length) out.push('');
+    (s.closing ?? []).forEach((p) => out.push(p, ''));
     if (s.showContact) out.push(lang === 'ar' ? '_(تظهر هنا خيارات التواصل مع الدعم.)_' : '_(Support contact options appear here.)_', '');
     if (s.review?.length) {
       out.push(`**${L.review}**`, '');

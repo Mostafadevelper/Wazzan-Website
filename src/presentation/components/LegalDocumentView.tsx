@@ -36,6 +36,7 @@ export function LegalDocumentView({ doc }: { doc: LegalDocument }) {
                 <h2 id={`${s.id}-title`}><span aria-hidden="true">{i + 1}.</span> {s.title}</h2>
                 {s.paragraphs.map((p) => <p key={p}>{p}</p>)}
                 {s.items && <ul>{s.items.map((item) => <li key={item}>{item}</li>)}</ul>}
+                {s.closing?.map((p) => <p key={p}>{p}</p>)}
                 {s.showContact && <SupportContactOptions showWhatsAppNumber={false} />}
                 {LEGAL_DRAFT && s.review && s.review.length > 0 && (
                   <div className="review-note">

@@ -140,7 +140,7 @@ export const legalEn: LegalContent = {
 
   terms: {
     title: 'Terms & Conditions',
-    lead: 'These terms describe how Wazzan, truck weighbridge management software, is licensed and supported. They reflect how the licensing works in the software today.',
+    lead: 'These terms describe how Wazzan, truck weighbridge management software, is licensed, updated and supported. They combine how the licensing works in the software today with the product owner’s licensing policy.',
     sections: [
       {
         id: 'acceptance',
@@ -153,28 +153,64 @@ export const legalEn: LegalContent = {
         title: 'Software licence and permitted use',
         paragraphs: [
           'Wazzan runs only with a licence file issued by your supplier. The file is signed, names the licensee and is bound to one computer. Wazzan checks it on the computer and does not start work without a valid licence.',
-          'A licence is intended for the licensee to operate its own weighbridge on the computer named in the licence. The editions in the software are Trial, which ends on a set date, and Lifetime, which has no end date.',
+          'A Lifetime Licence grants the customer perpetual use of the purchased major version of Wazzan on one authorised computer. For example, a licence bought for version 1.x lets you use version 1.x on that computer without a time limit.',
+          'A Lifetime Licence is the right to use the purchased major version. It is separate from free updates and from major version upgrades, which are described below.',
+          'A licence is intended for the licensee to operate its own weighbridge on the computer named in the licence. Wazzan also has a Trial edition, which ends on a set date.',
         ],
         review: [
           'Define the exact grant: who may use the software, for which sites and businesses, whether contractors or affiliates may use it, and whether reselling or hosting it for others is prohibited.',
-          'Confirm the editions that will be sold and their names.',
+          'Confirm the editions that will be sold and their names, and what “authorised computer” means in the final contract.',
         ],
       },
       {
         id: 'single-computer',
         title: 'Single-computer lifetime licence',
-        paragraphs: ['As the software works today:'],
+        paragraphs: ['A Lifetime Licence is valid for one computer. As the software works today:'],
         items: [
-          'A licence is bound to one computer through its machine code.',
+          'A licence is bound to one computer through its machine code (also called the Machine ID).',
           'One licence covers every operating-system account on that computer. Each person still signs in with their own Wazzan user.',
-          'A Lifetime licence has no end date. A Trial licence stops working on its expiry date.',
-          'If the machine code changes, for example after reinstalling Windows or replacing the main board, the licence no longer matches and your supplier must issue a new one.',
+          'A Lifetime Licence has no end date. A Trial licence stops working on its expiry date.',
+          'If the machine code changes, for example after reinstalling Windows or replacing the main board, the licence no longer matches, so a new licence file is needed from your supplier (see “Free licence reissue” below).',
           'Your supplier records one licence per machine code. A renewal or replacement is issued as a replacement for the earlier licence.',
         ],
-        review: [
-          'Decide whether and on what terms a licence can be moved to another computer, and whether replacement licences are free or charged.',
-          'Define what “lifetime” means: the lifetime of the product version, the computer or the business. The software only knows that no end date is set.',
+        closing: ['If your computer is damaged or replaced, or its machine code changes, see “Free licence reissue” below.'],
+      },
+      {
+        id: 'licence-reissue',
+        title: 'Free licence reissue',
+        paragraphs: ['After a support review, your supplier reissues a Lifetime Licence free of charge in these cases:'],
+        items: [
+          'The original computer is damaged, replaced or unusable.',
+          'Windows is reinstalled and the Machine ID (machine code) changes.',
+          'The motherboard is replaced and the Machine ID (machine code) changes.',
         ],
+        closing: [
+          'The support team must review the ownership of the licence and the replacement request before a licence is reissued.',
+          'When a replacement licence is issued, the customer is contractually required to stop using the previous licence and to stop using Wazzan on the original computer under that licence.',
+          'This is a contractual obligation. The software does not enforce it: see “Licence reissue: what the software does today” in the next clause.',
+          'To ask for a reissue, contact support using the details on the Support page.',
+        ],
+        review: [
+          'Define what support reviews as proof of ownership and how it checks the replacement request. No procedure is invented here.',
+          'Decide what happens to requests outside these three cases, and whether any limit on how often a licence may be reissued applies. None is stated here.',
+          'Wording approved earlier that is not part of the final policy is not in the binding text. The obligation to stop using the previous licence is separate and is stated in the binding text. The requirement that the old computer be deactivated or shown to be inaccessible is intentionally excluded, because the software cannot deactivate a licence. Confirm whether to restore any of these commercial points: a general rule that one licence is active on only one computer at a time; no arbitrary limits on genuine hardware replacement; review of suspicious or abusive requests.',
+          'Decide whether the customer must confirm in writing that the previous licence is no longer used, who may check this, and what remedies apply if the obligation is not kept. None is stated or invented here, and the software cannot check it.',
+          'Decide how requests are made and how fast they are handled. No response time is promised.',
+          'Confirm that free reissue applies to Lifetime Licences only, as written, and not to Trial licences.',
+        ],
+      },
+      {
+        id: 'reissue-technical',
+        title: 'Licence reissue: what the software does today',
+        paragraphs: ['The reissue policy above is commercial. The software works like this today:'],
+        items: [
+          'Supported: a licence file is bound to one machine code. Once a request is approved, whether for a replacement computer or because a Windows reinstall or a motherboard replacement changed the machine code, your supplier issues a new licence for the new machine code as a replacement for the earlier licence, and the supplier’s licence tool records the replacement.',
+          'Not supported: the current offline licensing system has no remote deactivation. The old licence is not disabled technically, and the old licence file may keep working on the original computer if Wazzan still runs there.',
+          'Not supported: the software cannot tell whether the original computer is still in use. A licence file works only on the computer whose machine code it names, so after a reissue the earlier file still matches the original computer.',
+          'Contractual, not technical: the customer’s obligation to stop using the previous licence, and to stop using Wazzan on the original computer under it, rests on the contract. The software does not check or enforce it. Wazzan has no remote deactivation and cannot remotely revoke or disable the old licence.',
+          'Not defined: the software has no technical procedure for verifying ownership or the replacement request. The support team reviews each request.',
+        ],
+        review: ['Decide whether the software should ever support deactivation. That would be a separate technical change; none is made or promised here.'],
       },
       {
         id: 'ip',
@@ -214,14 +250,38 @@ export const legalEn: LegalContent = {
       },
       {
         id: 'updates',
-        title: 'Software updates',
+        title: 'Free updates',
         paragraphs: [
-          'New versions are published as downloads on the official releases page. Wazzan does not update itself.',
+          'New versions are published as downloads on the official releases page. Wazzan does not update itself, so you choose when to install a new version.',
+          'A Lifetime Licence includes the following updates for the major version you purchased, at no additional cost:',
+        ],
+        items: [
+          'Bug fixes.',
+          'Security updates.',
+          'Performance improvements.',
+          'Minor features and enhancements.',
+          'Other updates within the licensed major version.',
+        ],
+        closing: [
+          'For example, a customer licensed for version 1.x receives the eligible 1.x updates for free.',
           'The Windows installer is designed to keep your data when you upgrade or uninstall, and Wazzan keeps copies made before upgrades and restores.',
         ],
         review: [
-          'Decide which updates and new versions a Lifetime licence includes, how long a version is maintained, and whether major versions are paid.',
+          'Define “eligible”: confirm whether any update inside a major version could be excluded or discontinued, and whether a major version has an end-of-support date.',
           'Pre-release and release-candidate builds are for testing only. State the terms that apply to testers.',
+        ],
+      },
+      {
+        id: 'major-upgrades',
+        title: 'Major version upgrades',
+        paragraphs: [
+          'A major version upgrade, such as the step from version 1.x to version 2.0, may require a separate purchase or an upgrade fee. This is not automatic, and not every major upgrade is necessarily paid.',
+          'The price and conditions of an upgrade are announced in advance, before you buy it. Existing customers are not charged automatically.',
+          'Your Lifetime Licence for the major version you purchased keeps its right to use that version. Choosing not to upgrade does not end that right.',
+        ],
+        review: [
+          'Decide how a major version is identified and how upgrade prices and conditions are announced. No upgrade price, discount or free-upgrade promise is stated here.',
+          'Technical note: the current licence file records no product version, and the software does not itself limit a licence to one major version. This text states the commercial policy only. If the limit must also be enforced by the software for version 2.0, that needs a separate technical decision outside this website.',
         ],
       },
       {

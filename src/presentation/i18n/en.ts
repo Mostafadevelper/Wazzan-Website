@@ -50,7 +50,7 @@ export const en = {
     support: { title: 'Support | Wazzan', description: 'Support for Wazzan weighbridge software: contact details, what to prepare before you write to us, and links to documentation and releases.' },
     about: { title: 'About | Wazzan', description: 'About Wazzan: truck weighbridge management software that keeps weighing, pricing, customer accounts and the audit trail in one offline-first application.' },
     privacy: { title: 'Privacy Policy | Wazzan', description: 'How the Wazzan website and desktop application handle information: local storage, licensing, backups and third-party services.' },
-    terms: { title: 'Terms & Conditions | Wazzan', description: 'How Wazzan is licensed and supported: the single-computer lifetime licence, backups, updates, support and termination.' },
+    terms: { title: 'Terms & Conditions | Wazzan', description: 'How Wazzan is licensed: the single-computer lifetime licence, free updates, major upgrades, free licence reissue, backups and support.' },
     notFound: { title: 'Page not found | Wazzan', description: 'Page not found.' },
   },
   home: {
