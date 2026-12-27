@@ -44,7 +44,11 @@ describe('Language switching and RTL', () => {
   });
 });
 
-describe('Accent themes', () => {
+// The accent selector is hidden in the current navbar. These tests prove the five themes still work when it is switched back on.
+describe('Accent themes, theme controls enabled', () => {
+  beforeEach(() => vi.stubEnv('VITE_THEME_CONTROLS_ENABLED', 'true'));
+  afterEach(() => vi.unstubAllEnvs());
+
   it('applies and persists each of the five accents', async () => {
     renderApp('/');
     expect(document.documentElement.dataset.accent).toBe('violet');
@@ -63,7 +67,7 @@ describe('Navigation and home page', () => {
     expect(screen.getByRole('link', { name: 'Skip to main content' })).toHaveAttribute('href', '#main');
     expect(screen.getByRole('main')).toBeInTheDocument();
     const nav = screen.getByRole('navigation', { name: 'Main navigation' });
-    for (const name of ['Features', 'Screenshots', 'Download', 'Releases', 'Documentation', 'Support', 'About']) {
+    for (const name of ['Home', 'Features', 'Screenshots', 'Download', 'Releases', 'Documentation', 'Support', 'About']) {
       expect(within(nav).getByRole('link', { name })).toBeInTheDocument();
     }
   });

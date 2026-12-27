@@ -19,7 +19,7 @@ export function PlatformCard({ item }: { item: PlatformDownloadDto }) {
           <h2 id={titleId} className="h3">{text.name}</h2>
           <p className="muted small">{text.architecture}</p>
         </div>
-        <span className={`badge ${item.available ? 'badge--ok' : 'badge--muted'}`}>
+        <span className={`badge ${item.available ? 'badge--soft' : 'badge--muted'}`}>
           {item.available ? t.download.available : t.download.unavailable}
         </span>
       </header>

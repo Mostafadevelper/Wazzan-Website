@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { DEFAULT_APPEARANCE, type Appearance } from '@/domain/value-objects/Preferences';
+import { LOCKED_APPEARANCE, themeControlsEnabled } from '@/shared/constants/theme';
 import { useServices } from './ServicesProvider';
 
 type ResolvedTheme = 'light' | 'dark';
@@ -18,7 +19,7 @@ const systemPrefersDark = (): boolean => typeof window !== 'undefined' && !!wind
 
 export function AppearanceProvider({ children }: { children: ReactNode }) {
   const { preferences } = useServices();
-  const [appearance, setAppearanceState] = useState<Appearance>(() => preferences.getAppearance() ?? DEFAULT_APPEARANCE);
+  const [appearance, setAppearanceState] = useState<Appearance>(() => (themeControlsEnabled() ? preferences.getAppearance() ?? DEFAULT_APPEARANCE : LOCKED_APPEARANCE));
   const [systemDark, setSystemDark] = useState<boolean>(systemPrefersDark);
 
   useEffect(() => {

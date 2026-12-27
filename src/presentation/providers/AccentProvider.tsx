@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { DEFAULT_ACCENT, type AccentId } from '@/domain/value-objects/Preferences';
+import { LOCKED_ACCENT, themeControlsEnabled } from '@/shared/constants/theme';
 import { useServices } from './ServicesProvider';
 
 interface AccentValue {
@@ -11,7 +12,7 @@ const AccentContext = createContext<AccentValue | null>(null);
 
 export function AccentProvider({ children }: { children: ReactNode }) {
   const { preferences } = useServices();
-  const [accent, setAccentState] = useState<AccentId>(() => preferences.getAccent() ?? DEFAULT_ACCENT);
+  const [accent, setAccentState] = useState<AccentId>(() => (themeControlsEnabled() ? preferences.getAccent() ?? DEFAULT_ACCENT : LOCKED_ACCENT));
 
   useEffect(() => {
     document.documentElement.dataset.accent = accent;

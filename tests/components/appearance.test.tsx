@@ -3,8 +3,13 @@ import userEvent from '@testing-library/user-event';
 import { mockColorScheme } from '../helpers/matchMedia';
 import { renderApp } from '../helpers/renderApp';
 
-describe('Appearance (light / dark / system)', () => {
+// The appearance toggle is hidden in the current navbar. These tests prove the infrastructure still works when it is switched back on.
+describe('Appearance (light / dark / system), theme controls enabled', () => {
+  beforeEach(() => {
+    vi.stubEnv('VITE_THEME_CONTROLS_ENABLED', 'true');
+  });
   afterEach(() => {
+    vi.unstubAllEnvs();
     // @ts-expect-error restore jsdom default (no matchMedia)
     delete window.matchMedia;
     delete document.documentElement.dataset.theme;

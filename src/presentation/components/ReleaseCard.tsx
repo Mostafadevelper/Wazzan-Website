@@ -15,7 +15,7 @@ export function ReleaseCard({ release, isLatest }: { release: ReleaseDto; isLate
           <p className="muted small">{date(release.publishedAt)}</p>
         </div>
         <div className="badges">
-          {isLatest && <span className="badge badge--ok">{R.latest}</span>}
+          {isLatest && <span className="badge badge--soft">{R.latest}</span>}
           <span className={`badge ${release.isPrerelease ? 'badge--warn' : 'badge--soft'}`}>
             {release.isPrerelease ? R.preBadge : R.stableBadge}
           </span>

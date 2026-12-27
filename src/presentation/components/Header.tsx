@@ -1,7 +1,8 @@
 import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { NAV_ORDER, ROUTES } from '@/shared/constants/routes';
+import { HEADER_NAV, ROUTES } from '@/shared/constants/routes';
+import { themeControlsEnabled } from '@/shared/constants/theme';
 import { useI18n } from '../providers/I18nProvider';
 import { AccentPicker } from './AccentPicker';
 import { AppearancePicker } from './AppearancePicker';
@@ -41,18 +42,23 @@ export function Header() {
 
         <nav id="primary-nav" className={`site-nav ${open ? 'is-open' : ''}`} aria-label={t.nav.primary}>
           <ul>
-            {/* Download is the call-to-action button below */}
-            {NAV_ORDER.filter((key) => key !== 'download').map((key) => (
+            {/* Download is the call-to-action button below. `end` keeps Home from matching every page. */}
+            {HEADER_NAV.map((key) => (
               <li key={key}>
-                <NavLink to={ROUTES[key]} className={({ isActive }) => (isActive ? 'is-active' : undefined)}>
+                <NavLink to={ROUTES[key]} end={key === 'home'} className={({ isActive }) => (isActive ? 'is-active' : undefined)}>
                   {t.nav[key]}
                 </NavLink>
               </li>
             ))}
           </ul>
           <div className="site-nav__tools">
-            <AppearancePicker />
-            <AccentPicker />
+            {/* Hidden for now (see shared/constants/theme.ts). Set VITE_THEME_CONTROLS_ENABLED=true to bring them back. */}
+            {themeControlsEnabled() && (
+              <>
+                <AppearancePicker />
+                <AccentPicker />
+              </>
+            )}
             <LanguageSwitcher />
             <Link to={ROUTES.download} className="btn btn--primary btn--sm">{t.nav.download}</Link>
           </div>

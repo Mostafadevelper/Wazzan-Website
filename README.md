@@ -91,6 +91,15 @@ Release data is loaded in the browser, so the prerendered Download page shows it
 
 ## Appearance
 
+**Current state: theme controls are hidden.** The navbar has no light/dark toggle and no accent selector, and the whole
+site uses the official Wazzan violet `#5B21B6` in the Light appearance. Saved visitor preferences are ignored (not deleted).
+The theme system is fully intact (providers, tokens, pickers, five accents, dark mode, tests). To bring the controls back,
+set `VITE_THEME_CONTROLS_ENABLED=true` (in `.env` and the workflow `env:` block) and rebuild. Nothing else changes.
+See `src/shared/constants/theme.ts`.
+
+How the theme works when the controls are enabled:
+
+
 `data-theme="light|dark"` and `data-accent` are set on `<html>` before first paint by a small inline script in
 `index.html`. Tokens live in `src/presentation/styles/tokens.css` and mirror the application's Light and Dark
 palettes. The sidebar color `#2A1B38` is unchanged in both. The official logo has dark lettering, so in Dark mode it sits on a white plate.

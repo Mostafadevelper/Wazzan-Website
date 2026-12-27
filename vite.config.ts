@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 // Public defaults so the build works without a local .env file (for example in CI).
 // Real values come from .env, .env.local or the environment; see .env.example.
 process.env.VITE_SITE_URL ??= 'https://mostafadevelper.github.io/Wazzan-Website/';
+// Theme controls (light/dark toggle and accent colors) are hidden unless this is "true". See src/shared/constants/theme.ts.
+process.env.VITE_THEME_CONTROLS_ENABLED ??= 'false';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');

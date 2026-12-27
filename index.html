@@ -25,18 +25,24 @@
     <meta name="twitter:title" content="Wazzan | Truck weighbridge management software" />
     <meta name="twitter:description" content="Professional truck weighbridge management software. Offline-first, in English and Arabic." />
 
-    <!-- Apply saved language, appearance and accent before first paint to avoid a flash. -->
+    <!-- Apply saved language (and, when the theme controls are enabled, appearance and accent) before first paint to avoid a flash. -->
     <script>
       (function () {
         try {
           var d = document.documentElement, s = window.localStorage;
           var lang = s.getItem('wazzan.language');
           if (lang === 'ar') { d.lang = 'ar'; d.dir = 'rtl'; }
-          var accent = s.getItem('wazzan.accent');
-          if (['violet', 'blue', 'emerald', 'orange', 'rose'].indexOf(accent) > -1) d.dataset.accent = accent;
-          var a = s.getItem('wazzan.appearance');
-          var dark = a === 'dark' || (a !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-          d.dataset.theme = dark ? 'dark' : 'light';
+          if ('%VITE_THEME_CONTROLS_ENABLED%' === 'true') {
+            var accent = s.getItem('wazzan.accent');
+            if (['violet', 'blue', 'emerald', 'orange', 'rose'].indexOf(accent) > -1) d.dataset.accent = accent;
+            var a = s.getItem('wazzan.appearance');
+            var dark = a === 'dark' || (a !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            d.dataset.theme = dark ? 'dark' : 'light';
+          } else {
+            // Controls hidden: always the official violet, Light appearance. Saved preferences are ignored, not deleted.
+            d.dataset.accent = 'violet';
+            d.dataset.theme = 'light';
+          }
         } catch (e) {}
       })();
     </script>
