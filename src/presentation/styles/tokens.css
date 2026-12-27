@@ -1,0 +1,118 @@
+/*
+ * Design tokens copied from the Wazzan desktop application
+ * (Theme/WazzanTheme.xaml, Theming/ThemeCatalog.cs, Theming/ThemeService.cs).
+ * Do not add colors here that the application does not use.
+ *
+ * Structure:
+ *   --a-*            raw values of the selected accent (data-accent)
+ *   :root            Light appearance (default)
+ *   [data-theme=dark] Dark appearance
+ * The sidebar color #2A1B38 is identical in both appearances and is used for the
+ * footer, call-to-action and coming-soon bands.
+ */
+
+/* ---- Accent themes (ThemeCatalog): primary, hover, soft, active, info soft, info border, text on light, text on dark ---- */
+:root,
+[data-accent='violet'] {
+  --a-primary: #5b21b6; --a-hover: #4c1d95; --a-soft: #f1ebfd; --a-active: #6d28d9;
+  --a-info-soft: #f5f1fe; --a-info-border: #ddd0f8; --a-text-light: #5b21b6; --a-text-dark: #b9a3fa;
+}
+[data-accent='blue'] {
+  --a-primary: #1e56c8; --a-hover: #1747a8; --a-soft: #eaf1fe; --a-active: #2563eb;
+  --a-info-soft: #eef4ff; --a-info-border: #c9dafb; --a-text-light: #1e56c8; --a-text-dark: #7aa7f7;
+}
+[data-accent='emerald'] {
+  --a-primary: #03765f; --a-hover: #025e4c; --a-soft: #e3f4ef; --a-active: #03765f;
+  --a-info-soft: #ebf7f3; --a-info-border: #b3e0d3; --a-text-light: #03765f; --a-text-dark: #34d399;
+}
+[data-accent='orange'] {
+  --a-primary: #c2540a; --a-hover: #9c4308; --a-soft: #fdefe7; --a-active: #c2540a;
+  --a-info-soft: #fff3ec; --a-info-border: #f7cdb4; --a-text-light: #9c4308; --a-text-dark: #fb923c;
+}
+[data-accent='rose'] {
+  --a-primary: #be185d; --a-hover: #9d174d; --a-soft: #fdebf3; --a-active: #be185d;
+  --a-info-soft: #fff0f6; --a-info-border: #f6c4da; --a-text-light: #be185d; --a-text-dark: #f472b6;
+}
+
+/* ---- Light appearance ---- */
+:root {
+  color-scheme: light;
+
+  /* Sidebar family: same in both appearances */
+  --sidebar: #2a1b38;
+  --sidebar-item: #d4cee6;
+  --sidebar-muted: #9c93ba;
+  --sidebar-hover: rgba(255, 255, 255, 0.06);
+  --sidebar-glass: rgba(255, 255, 255, 0.1);
+  --sidebar-glass-border: rgba(255, 255, 255, 0.14);
+
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-tint: #f9f8fc;
+  --surface-hover: #f3f0fa;
+  --line: #e6e3ee;
+  --line-strong: #cfcadb;
+  --ink: #1d1a2b;
+  --ink-muted: #5f5b70;
+  --neutral-soft: #eeecf3;
+
+  --ok: #1e7b34; --ok-soft: #e8f6ec; --ok-border: #bee3c9;
+  --warn: #9a5b00; --warn-soft: #fff4de; --warn-border: #f3d9a4;
+  --danger: #c62828; --danger-soft: #fdecec; --danger-border: #f5c2c2;
+
+  --primary: var(--a-primary);
+  --primary-hover: var(--a-hover);
+  --primary-soft: var(--a-soft);
+  --info-soft: var(--a-info-soft);
+  --info-border: var(--a-info-border);
+  --on-light: var(--a-text-light);
+  --on-dark: var(--a-text-dark);
+  --focus: #8b5cf6;
+
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --shadow-sm: 0 1px 2px rgba(28, 20, 51, 0.06), 0 2px 8px rgba(28, 20, 51, 0.04);
+  --shadow-md: 0 4px 12px rgba(28, 20, 51, 0.09), 0 1px 3px rgba(28, 20, 51, 0.06);
+  --shadow-lg: 0 24px 48px -12px rgba(28, 20, 51, 0.24), 0 8px 16px rgba(28, 20, 51, 0.08);
+  --logo-plate: transparent;
+}
+
+/* ---- Dark appearance (WazzanTheme.xaml "Dark" + ThemeService accent mixing toward #1C1A27) ---- */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #13111b;
+  --surface: #1c1a27;
+  --surface-tint: #181622;
+  --surface-hover: #272436;
+  --line: #2f2c3e;
+  --line-strong: #46415a;
+  --ink: #f3f1f8;
+  --ink-muted: #ada8bf;
+  --neutral-soft: #2a2738;
+
+  --ok: #4ade80; --ok-soft: #14301f; --ok-border: #23613b;
+  --warn: #fbbf24; --warn-soft: #33270d; --warn-border: #6b5014;
+  --danger: #f87171; --danger-soft: #3b1d22; --danger-border: #7f2a30;
+
+  --primary-soft: color-mix(in srgb, var(--a-primary) 25%, #1c1a27);
+  --info-soft: color-mix(in srgb, var(--a-primary) 18%, #1c1a27);
+  --info-border: color-mix(in srgb, var(--a-primary) 45%, #1c1a27);
+  --on-light: var(--a-text-dark);
+  --focus: #a78bfa;
+
+  --header-bg: rgba(19, 17, 27, 0.92);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.7);
+  /* The official logo has dark lettering, so it sits on a light plate in dark mode. */
+  --logo-plate: #ffffff;
+}
+
+:root {
+  --radius: 14px;
+  --radius-sm: 10px;
+  --header-h: 68px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --font: 'Segoe UI', system-ui, -apple-system, 'Geeza Pro', 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
+  --font-mono: 'Cascadia Mono', Consolas, Menlo, monospace;
+}

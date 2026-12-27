@@ -1,0 +1,36 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+coverage/
+
+# environment files and secrets (use .env.example as the template)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa*
+secrets*
+credentials*
+
+# logs and temporary files
+*.log
+npm-debug.log*
+*.tmp
+*.temp
+.cache/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

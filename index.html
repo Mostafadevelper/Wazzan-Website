@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wazzan | Truck weighbridge management software</title>
+    <meta name="description" content="Wazzan is truck weighbridge management software: weighing, customer accounts, tickets, reports and an audit log. Works offline, in English and Arabic." />
+    <meta name="theme-color" content="#2A1B38" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href="%VITE_SITE_URL%" />
+    <link rel="icon" type="image/png" href="%BASE_URL%brand/favicon.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%brand/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wazzan" />
+    <meta property="og:locale" content="en" />
+    <meta property="og:title" content="Wazzan | Truck weighbridge management software" />
+    <meta property="og:description" content="Professional truck weighbridge management software. Offline-first, in English and Arabic." />
+    <meta property="og:url" content="%VITE_SITE_URL%" />
+    <meta property="og:image" content="%VITE_SITE_URL%brand/og-image.jpg" />
+    <meta property="og:image:width" content="1000" />
+    <meta property="og:image:height" content="514" />
+    <meta property="og:image:alt" content="A truck with the Wazzan logo on a weighbridge." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Wazzan | Truck weighbridge management software" />
+    <meta name="twitter:description" content="Professional truck weighbridge management software. Offline-first, in English and Arabic." />
+
+    <!-- Apply saved language, appearance and accent before first paint to avoid a flash. -->
+    <script>
+      (function () {
+        try {
+          var d = document.documentElement, s = window.localStorage;
+          var lang = s.getItem('wazzan.language');
+          if (lang === 'ar') { d.lang = 'ar'; d.dir = 'rtl'; }
+          var accent = s.getItem('wazzan.accent');
+          if (['violet', 'blue', 'emerald', 'orange', 'rose'].indexOf(accent) > -1) d.dataset.accent = accent;
+          var a = s.getItem('wazzan.appearance');
+          var dark = a === 'dark' || (a !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          d.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <noscript>
+      <style>.reveal { opacity: 1 !important; transform: none !important; }</style>
+    </noscript>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding:2rem;font-family:sans-serif">Wazzan is truck weighbridge management software. Please enable JavaScript to use the interactive parts of this website.</p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
