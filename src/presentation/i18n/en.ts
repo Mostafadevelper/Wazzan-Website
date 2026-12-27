@@ -1,3 +1,5 @@
+import { legalEn } from './legal.en';
+
 export const en = {
   brand: { name: 'Wazzan', tagline: 'Truck weighbridge management software' },
   nav: {
@@ -36,6 +38,7 @@ export const en = {
     notFoundTitle: 'Page not found',
     notFoundBody: 'The page you are looking for does not exist.',
     backHome: 'Back to home',
+    opensInNewTab: 'opens in a new tab',
   },
   pages: {
     home: { title: 'Wazzan | Truck weighbridge management software', description: 'Wazzan is truck weighbridge management software: weighing, customer accounts, tickets, reports and an audit log. Works offline, in English and Arabic.' },
@@ -46,6 +49,8 @@ export const en = {
     docs: { title: 'Documentation | Wazzan', description: 'Wazzan documentation: getting started, weighing operations, vehicles, reports, settings and troubleshooting.' },
     support: { title: 'Support | Wazzan', description: 'Support for Wazzan weighbridge software: contact details, what to prepare before you write to us, and links to documentation and releases.' },
     about: { title: 'About | Wazzan', description: 'About Wazzan: truck weighbridge management software that keeps weighing, pricing, customer accounts and the audit trail in one offline-first application.' },
+    privacy: { title: 'Privacy Policy | Wazzan', description: 'How the Wazzan website and desktop application handle information: local storage, licensing, backups and third-party services.' },
+    terms: { title: 'Terms & Conditions | Wazzan', description: 'How Wazzan is licensed and supported: the single-computer lifetime licence, backups, updates, support and termination.' },
     notFound: { title: 'Page not found | Wazzan', description: 'Page not found.' },
   },
   home: {
@@ -158,11 +163,14 @@ export const en = {
     eyebrow: 'Support',
     title: 'Support',
     lead: 'Get help with Wazzan.',
-    contactTitle: 'Contact',
+    contactTitle: 'Contact Support',
+    contactLead: 'Reach the Wazzan support team through any of these channels.',
     email: 'Email',
     phone: 'Phone',
     website: 'Website',
     notPublished: 'Contact details will be published here. Please check back soon.',
+    hoursTitle: 'Support hours',
+    openLink: 'Open',
     companyTitle: 'Company',
     companyBody: 'Wazzan is developed by {company}.',
     beforeTitle: 'Before you contact us',
@@ -186,7 +194,26 @@ export const en = {
     ],
     companyBody: 'Wazzan is developed by {company}.',
   },
+  contact: {
+    whatsapp: {
+      title: 'WhatsApp',
+      body: 'Chat directly with the Wazzan support team.',
+      cta: 'Open WhatsApp',
+      label: 'Contact Wazzan support on WhatsApp',
+      floating: 'Chat on WhatsApp',
+    },
+    aboutTitle: 'Get in touch',
+    aboutBody: 'Questions about Wazzan? Message us on WhatsApp.',
+    emailBody: 'Write to the support team.',
+    phoneBody: 'Call the support team.',
+    websiteBody: 'Visit the support website.',
+  },
+  legal: legalEn,
   footer: {
+    legal: 'Legal',
+    privacy: 'Privacy Policy',
+    terms: 'Terms & Conditions',
+    whatsapp: 'WhatsApp',
     rights: 'All rights reserved.',
     explore: 'Explore',
     resources: 'Resources',

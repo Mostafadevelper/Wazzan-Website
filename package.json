@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:live": "LIVE=1 vitest run tests/live --disableConsoleIntercept",
-    "verify": "node scripts/verify-build.mjs"
+    "verify": "node scripts/verify-build.mjs",
+    "export:legal": "node scripts/export-legal-drafts.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",

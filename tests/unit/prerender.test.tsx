@@ -2,7 +2,7 @@ import { NOT_FOUND_META, PRERENDER_ROUTES, pageMeta, render } from '@/entry-serv
 
 describe('build-time prerendering', () => {
   it('covers every main page', () => {
-    expect(PRERENDER_ROUTES).toEqual(['/', '/features', '/screenshots', '/download', '/releases', '/docs', '/support', '/about']);
+    expect(PRERENDER_ROUTES).toEqual(['/', '/features', '/screenshots', '/download', '/releases', '/docs', '/support', '/about', '/privacy', '/terms']);
   });
 
   it.each(PRERENDER_ROUTES)('renders %s to static HTML with one h1, main landmark and correct base path', (route) => {

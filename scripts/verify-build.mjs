@@ -8,7 +8,9 @@ const dist = join(root, 'dist');
 const env = loadEnv('production', root, '');
 const base = env.VITE_BASE_PATH || '/Wazzan-Website/';
 const siteUrl = (env.VITE_SITE_URL || 'https://mostafadevelper.github.io/Wazzan-Website/').replace(/\/?$/, '/');
-const routes = ['', 'features', 'screenshots', 'download', 'releases', 'docs', 'support', 'about'];
+const routes = ['', 'features', 'screenshots', 'download', 'releases', 'docs', 'support', 'about', 'privacy', 'terms'];
+const legalDraft = /LEGAL_DRAFT\s*=\s*true/.test(readFileSync(join(root, 'src/shared/constants/legal.ts'), 'utf8'));
+const noindexRoutes = legalDraft ? ['privacy', 'terms'] : []; // drafts are noindex and not in the sitemap
 const errors = [];
 const titles = new Set();
 const check = (cond, msg) => { if (!cond) errors.push(msg); };
@@ -24,7 +26,8 @@ for (const r of routes) {
   check(!titles.has(title), `${r}: duplicate title`);
   titles.add(title);
   check(description.length >= 50 && description.length <= 160, `${r}: description length ${description.length}`);
-  check(canonical === (r ? `${siteUrl}${r}/` : siteUrl), `${r}: canonical ${canonical}`);
+  if (noindexRoutes.includes(r)) check(html.includes('name="robots" content="noindex"') && !canonical, `${r}: draft legal page must be noindex without canonical`);
+  else check(canonical === (r ? `${siteUrl}${r}/` : siteUrl), `${r}: canonical ${canonical}`);
   check((html.match(/<h1[ >]/g) ?? []).length === 1, `${r}: expected exactly one <h1>`);
   check(html.includes('<main'), `${r}: no <main>`);
   check(!/localhost/.test(html), `${r}: contains localhost`);
@@ -34,7 +37,8 @@ for (const r of routes) {
 }
 check(readFileSync(join(dist, '404.html'), 'utf8').includes('name="robots" content="noindex"'), '404.html must be noindex');
 const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
-check((sitemap.match(/<loc>/g) ?? []).length === routes.length, 'sitemap route count');
+check((sitemap.match(/<loc>/g) ?? []).length === routes.length - noindexRoutes.length, 'sitemap route count');
+for (const r of noindexRoutes) check(!sitemap.includes(`/${r}/`), `sitemap must not list draft page ${r}`);
 check(readFileSync(join(dist, 'robots.txt'), 'utf8').includes(`${siteUrl}sitemap.xml`), 'robots.txt sitemap line');
 for (const f of ['brand/favicon.png', 'brand/apple-touch-icon.png', 'brand/og-image.jpg', 'screenshots/dashboard-en.png']) check(existsSync(join(dist, f)), `missing ${f}`);
 check(!readdirSync(root).includes('dist-ssr'), 'dist-ssr should be removed');

@@ -32,7 +32,10 @@ Copy `.env.example` to `.env` (git-ignored) to override defaults locally. In CI 
 | `VITE_SITE_URL` | Public URL, with trailing slash (canonical and Open Graph tags). |
 | `VITE_RELEASES_REPO` | `owner/repo` of the public releases repository. |
 | `VITE_COMPANY_NAME` | Company name for the footer, About and Support pages. **Empty by default: nothing is shown.** |
-| `VITE_SUPPORT_EMAIL`, `VITE_SUPPORT_PHONE`, `VITE_SUPPORT_WEBSITE` | Support contact details. Empty means the Support page says they are not published yet. |
+| `VITE_SUPPORT_WHATSAPP` | WhatsApp number in international digits (`201015550404`). **Defaults to the official Wazzan number.** Set it empty to hide every WhatsApp link and the floating button. Local numbers starting with `0` are rejected. |
+| `VITE_SUPPORT_WHATSAPP_DISPLAY` | Text shown for the number on the Support page (default `01015550404`). The number is not shown anywhere else. |
+| `VITE_SUPPORT_EMAIL`, `VITE_SUPPORT_PHONE`, `VITE_SUPPORT_WEBSITE` | Optional support channels. Each card is hidden when empty (the website must be `https://`). |
+| `VITE_SUPPORT_HOURS`, `VITE_SUPPORT_HOURS_AR` | Optional free-text support hours. Hidden when empty; the Arabic text falls back to the English one. |
 
 ## How downloads work
 
@@ -60,6 +63,17 @@ Assets are matched by file-name tokens, see `src/domain/services/assetClassifier
 
 Suggested names for the first release: `Wazzan-Setup-1.0.0-win-x64.exe` and `Wazzan-1.0.0-osx-arm64.zip`
 (or `.dmg`), with matching `.sha256` files. The tag should be `v1.0.0`.
+
+## Privacy Policy and Terms & Conditions (drafts)
+
+`/privacy` and `/terms` are **drafts for owner review**. Their text comes from `src/presentation/i18n/legal.en.ts` and
+`legal.ar.ts` and was written from the application's source and documentation. Anything that could not be verified, or
+that needs a legal decision, is listed as an "Owner review needed" note.
+
+- While `LEGAL_DRAFT = true` (`src/shared/constants/legal.ts`) the pages show a draft banner and the review notes, are
+  `noindex`, and are left out of the sitemap.
+- `npm run export:legal` writes review copies with sources and a checklist to `docs/legal/`.
+- To publish: resolve every review note, edit the text, set `LEGAL_DRAFT = false`, then rebuild.
 
 ## SEO and prerendering
 

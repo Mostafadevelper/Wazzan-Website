@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
-import { NAV_ORDER, ROUTES } from '@/shared/constants/routes';
+import { LEGAL_ORDER, NAV_ORDER, ROUTES } from '@/shared/constants/routes';
 import { assetUrl } from '@/shared/utils/assetUrl';
-import { useServices } from '../providers/ServicesProvider';
 import { useI18n } from '../providers/I18nProvider';
+import { useServices } from '../providers/ServicesProvider';
+import { ExternalLink } from './ExternalLink';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export function Footer() {
   const { t } = useI18n();
@@ -25,6 +27,19 @@ export function Footer() {
         <nav aria-label={t.footer.resources}>
           <h2>{t.footer.resources}</h2>
           <ul>{NAV_ORDER.slice(half).map((k) => <li key={k}><Link to={ROUTES[k]}>{t.nav[k]}</Link></li>)}</ul>
+        </nav>
+        <nav aria-label={t.footer.legal}>
+          <h2>{t.footer.legal}</h2>
+          <ul>
+            {LEGAL_ORDER.map((k) => <li key={k}><Link to={ROUTES[k]}>{t.footer[k]}</Link></li>)}
+            {config.whatsapp && (
+              <li>
+                <ExternalLink className="site-footer__whatsapp" href={config.whatsapp.url} aria-label={`${t.contact.whatsapp.label} (${t.common.opensInNewTab})`}>
+                  <WhatsAppIcon size={18} /> {t.footer.whatsapp}
+                </ExternalLink>
+              </li>
+            )}
+          </ul>
         </nav>
       </div>
       <div className="container site-footer__legal">

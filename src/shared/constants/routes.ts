@@ -7,7 +7,12 @@ export const ROUTES = {
   docs: '/docs',
   support: '/support',
   about: '/about',
+  privacy: '/privacy',
+  terms: '/terms',
 } as const;
 
-export type NavKey = Exclude<keyof typeof ROUTES, 'home'>;
+export type NavKey = 'features' | 'screenshots' | 'download' | 'releases' | 'docs' | 'support' | 'about';
 export const NAV_ORDER: readonly NavKey[] = ['features', 'screenshots', 'download', 'releases', 'docs', 'support', 'about'];
+
+/** Legal pages, linked from the footer rather than the main navigation. */
+export const LEGAL_ORDER = ['privacy', 'terms'] as const;

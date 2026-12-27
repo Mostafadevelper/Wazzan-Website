@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
+import { WhatsAppFloatingButton } from '../components/WhatsAppFloatingButton';
 import { useI18n } from '../providers/I18nProvider';
 
 export function SiteLayout() {
@@ -30,6 +31,7 @@ export function SiteLayout() {
         <Outlet />
       </main>
       <Footer />
+      <WhatsAppFloatingButton />
     </>
   );
 }

@@ -4,6 +4,7 @@ import { loadConfig } from '@/config/appConfig';
 import { createServices } from '@/config/container';
 import { AppProviders, AppRoutes } from '@/presentation/AppRoutes';
 import { en } from '@/presentation/i18n/en';
+import { LEGAL_DRAFT } from '@/shared/constants/legal';
 import { ROUTES } from '@/shared/constants/routes';
 
 /** Routes written to static HTML at build time (English, the default language). */
@@ -23,7 +24,12 @@ const META_BY_ROUTE: Record<string, PageMeta> = {
   [ROUTES.docs]: en.pages.docs,
   [ROUTES.support]: en.pages.support,
   [ROUTES.about]: en.pages.about,
+  [ROUTES.privacy]: en.pages.privacy,
+  [ROUTES.terms]: en.pages.terms,
 };
+
+/** Routes kept out of search results and the sitemap: the legal pages while they are drafts. */
+export const NOINDEX_ROUTES: string[] = LEGAL_DRAFT ? [ROUTES.privacy, ROUTES.terms] : [];
 
 export const NOT_FOUND_META: PageMeta = en.pages.notFound;
 

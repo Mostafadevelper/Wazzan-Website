@@ -53,7 +53,7 @@
 
 /* Footer */
 .site-footer { background: var(--sidebar); color: var(--sidebar-item); margin-top: 0; }
-.site-footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; padding-block: 3rem 2rem; }
+.site-footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; padding-block: 3rem 2rem; }
 .site-footer h2 { color: var(--sidebar-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.9rem; }
 [dir='rtl'] .site-footer h2 { letter-spacing: 0; }
 .site-footer ul { list-style: none; display: grid; gap: 0.5rem; }
@@ -63,7 +63,7 @@
 .site-footer__brand img { border-radius: 8px; }
 .site-footer p { color: var(--sidebar-muted); margin: 0; }
 .site-footer__legal { padding-block: 1.25rem; border-top: 1px solid var(--sidebar-glass-border); color: var(--sidebar-muted); font-size: 0.9rem; }
-@media (max-width: 720px) { .site-footer__grid { grid-template-columns: 1fr 1fr; } .site-footer__grid > :first-child { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .site-footer__grid { grid-template-columns: 1fr 1fr; } .site-footer__grid > :first-child { grid-column: 1 / -1; } }
 
 /* Section header */
 .section-header { max-width: 720px; margin-bottom: 2.25rem; }
@@ -186,3 +186,53 @@
 .appearance-picker button { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: var(--ink-muted); cursor: pointer; transition: background .15s, color .15s; }
 .appearance-picker button:hover { background: var(--surface-hover); color: var(--ink); }
 .appearance-picker button[aria-pressed='true'] { background: var(--primary); color: #fff; }
+
+/* Contact cards (Support, About, legal contact sections) */
+.contact-section { margin-bottom: 2.5rem; }
+.contact-section > h2 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+.contact-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem; margin-top: 1rem; }
+.contact-card { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-sm); transition: transform .2s var(--ease), box-shadow .2s, border-color .2s; }
+a.contact-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--info-border); color: var(--ink); }
+.contact-card__icon { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--primary-soft); color: var(--on-light); }
+.contact-card__icon--whatsapp { background: color-mix(in srgb, #25d366 14%, var(--surface)); }
+.contact-card__text { display: grid; gap: 0.15rem; flex: 1 1 180px; min-width: 0; }
+.contact-card__text strong { font-size: 1.05rem; }
+.contact-card__text > span { color: var(--ink-muted); font-size: 0.95rem; }
+.contact-card__value { color: var(--ink); font-weight: 650; unicode-bidi: isolate; justify-self: start; white-space: nowrap; }
+.contact-card__cta { flex: none; display: inline-flex; align-items: center; gap: 0.25rem; font-weight: 650; color: var(--on-light); font-size: 0.92rem; }
+.contact-card--whatsapp { border-color: color-mix(in srgb, #25d366 45%, var(--line)); }
+@media (max-width: 560px) {
+  .contact-card { flex-wrap: wrap; }
+  .contact-card__cta { flex: 1 1 100%; padding-inline-start: 68px; }
+  .whatsapp-fab { width: 52px; height: 52px; inset-block-end: 1rem; inset-inline-end: 1rem; }
+  .whatsapp-fab svg { width: 26px; height: 26px; }
+}
+
+/* Floating WhatsApp button */
+.whatsapp-fab { position: fixed; inset-block-end: 1.25rem; inset-inline-end: 1.25rem; z-index: 40; width: 58px; height: 58px; border-radius: 50%; background: #25d366; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); transition: transform .2s var(--ease), box-shadow .2s; }
+.whatsapp-fab:hover { transform: scale(1.07); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32); }
+.whatsapp-fab:focus-visible { outline-offset: 3px; }
+.site-footer__legal { padding-inline-end: 5rem; }
+.site-footer__whatsapp { display: inline-flex; align-items: center; gap: 0.5rem; }
+.site-footer__whatsapp svg { background: #fff; border-radius: 50%; padding: 1px; }
+
+/* Legal pages */
+.legal { max-width: 1100px; }
+.legal__layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 3rem; align-items: start; margin-top: 1.5rem; }
+.legal__toc { position: sticky; top: calc(var(--header-h) + 1rem); font-size: 0.95rem; }
+.legal__toc h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 0.6rem; }
+[dir='rtl'] .legal__toc h2 { letter-spacing: 0; }
+.legal__toc ol { list-style: none; display: grid; gap: 0.1rem; border-inline-start: 2px solid var(--line); }
+.legal__toc a { display: block; padding: 0.3rem 0.8rem; color: var(--ink-muted); text-decoration: none; }
+.legal__toc a:hover { color: var(--on-light); background: var(--primary-soft); }
+.legal__section { scroll-margin-top: calc(var(--header-h) + 1rem); padding-bottom: 1.75rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--line); }
+.legal__section:last-child { border-bottom: 0; }
+.legal__section h2 { font-size: 1.35rem; }
+.legal__section ul { padding-inline-start: 1.25rem; display: grid; gap: 0.5rem; margin-bottom: 1rem; }
+.review-note { margin-top: 1rem; padding: 1rem 1.15rem; border: 1px dashed var(--warn-border); border-radius: var(--radius-sm); background: var(--warn-soft); color: var(--ink); }
+.review-note p { margin: 0.5rem 0 0.4rem; font-size: 0.95rem; }
+.review-note ul { margin: 0; font-size: 0.95rem; }
+@media (max-width: 860px) {
+  .legal__layout { grid-template-columns: 1fr; gap: 1.5rem; }
+  .legal__toc { position: static; }
+}

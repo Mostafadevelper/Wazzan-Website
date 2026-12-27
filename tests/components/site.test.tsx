@@ -116,17 +116,16 @@ describe('Content accuracy', () => {
     expect(screen.getByText(/Four default roles/)).toBeInTheDocument();
   });
 
-  it('does not invent contact details', () => {
-    renderApp('/support');
+  it('does not invent contact details when none are configured', () => {
+    renderApp('/support', [], { VITE_SUPPORT_WHATSAPP: '' });
     expect(screen.getByText(/Contact details will be published here/)).toBeInTheDocument();
-    expect(document.querySelector('a[href^="mailto:"]')).toBeNull();
-    expect(document.querySelector('a[href^="tel:"]')).toBeNull();
+    expect(document.querySelector('a[href^="mailto:"], a[href^="tel:"], a[href*="wa.me"]')).toBeNull();
   });
 
   it('shows configured contact details', () => {
     renderApp('/support', [], { VITE_SUPPORT_EMAIL: 'help@example.com', VITE_SUPPORT_PHONE: '+1 555 0100' });
-    expect(screen.getByRole('link', { name: 'help@example.com' })).toHaveAttribute('href', 'mailto:help@example.com');
-    expect(screen.getByRole('link', { name: '+1 555 0100' })).toHaveAttribute('href', 'tel:+15550100');
+    expect(screen.getByRole('link', { name: /Email.*help@example\.com/s })).toHaveAttribute('href', 'mailto:help@example.com');
+    expect(screen.getByRole('link', { name: /Phone.*\+1 555 0100/s })).toHaveAttribute('href', 'tel:+15550100');
   });
 
   it('shows documentation categories as in preparation', () => {

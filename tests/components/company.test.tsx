@@ -29,7 +29,7 @@ describe('Company name is optional', () => {
   it('omits the Support company card and the About company sentence', () => {
     renderApp('/support');
     expect(screen.queryByRole('heading', { name: 'Company' })).not.toBeInTheDocument();
-    expect(document.querySelectorAll('.support-grid > article')).toHaveLength(3);
+    expect(document.querySelectorAll('.support-grid > article')).toHaveLength(2);
   });
 
   it('shows the company everywhere when configured', () => {

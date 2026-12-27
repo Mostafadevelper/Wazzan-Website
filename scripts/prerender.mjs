@@ -22,7 +22,7 @@ const env = loadEnv('production', root, '');
 const base = env.VITE_BASE_PATH || '/Wazzan-Website/';
 const siteUrl = (env.VITE_SITE_URL || 'https://mostafadevelper.github.io/Wazzan-Website/').replace(/\/?$/, '/');
 
-const { render, pageMeta, NOT_FOUND_META, PRERENDER_ROUTES } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
+const { render, pageMeta, NOT_FOUND_META, PRERENDER_ROUTES, NOINDEX_ROUTES } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -69,7 +69,7 @@ for (const route of PRERENDER_ROUTES) {
           image: `${siteUrl}brand/og-image.jpg`,
         }
       : undefined;
-  write(route === '/' ? 'index.html' : `${route.slice(1)}/index.html`, buildPage({ route, meta, jsonLd }));
+  write(route === '/' ? 'index.html' : `${route.slice(1)}/index.html`, buildPage({ route, meta, jsonLd, noindex: NOINDEX_ROUTES.includes(route) }));
 }
 
 // GitHub Pages serves 404.html (with status 404) for unknown URLs; the client router then shows "page not found".
@@ -77,7 +77,7 @@ write('404.html', buildPage({ route: '/__not-found__', meta: NOT_FOUND_META, noi
 
 write(
   'sitemap.xml',
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PRERENDER_ROUTES.map((r) => `  <url><loc>${urlFor(r)}</loc></url>`).join('\n')}\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PRERENDER_ROUTES.filter((r) => !NOINDEX_ROUTES.includes(r)).map((r) => `  <url><loc>${urlFor(r)}</loc></url>`).join('\n')}\n</urlset>\n`,
 );
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}sitemap.xml\n`);
 

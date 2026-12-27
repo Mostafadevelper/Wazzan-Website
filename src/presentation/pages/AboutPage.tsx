@@ -1,4 +1,6 @@
 import { Lock, Scale, WifiOff, type LucideIcon } from 'lucide-react';
+import { ContactCard } from '../components/ContactCard';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { SectionHeader } from '../components/SectionHeader';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useI18n } from '../providers/I18nProvider';
@@ -32,6 +34,22 @@ export function AboutPage() {
           <p>{A.forBody}</p>
           {config.companyName && <p className="muted">{fill(A.companyBody, { company: config.companyName })}</p>}
         </div>
+        {config.whatsapp && (
+          <section className="contact-section" aria-labelledby="about-contact-title">
+            <h2 id="about-contact-title">{t.contact.aboutTitle}</h2>
+            <div className="contact-cards">
+              <ContactCard
+                tone="whatsapp"
+                icon={<WhatsAppIcon size={30} />}
+                title={t.contact.whatsapp.title}
+                body={t.contact.aboutBody}
+                cta={t.contact.whatsapp.cta}
+                href={config.whatsapp.url}
+                external
+              />
+            </div>
+          </section>
+        )}
       </div>
     </section>
   );
