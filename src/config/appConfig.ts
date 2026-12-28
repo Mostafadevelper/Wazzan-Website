@@ -16,7 +16,7 @@ export interface AppConfig {
   supportHoursAr: string;
 }
 
-export const DEFAULT_RELEASES_REPO = 'Mostafadevelper/Wazzan-Releases';
+export const DEFAULT_RELEASES_REPO = 'Mostafadevelper/Wazzan-Website';
 /** Official Wazzan WhatsApp support (public). Set VITE_SUPPORT_WHATSAPP to another number, or to an empty value to hide it. */
 export const DEFAULT_WHATSAPP_NUMBER = '201015550404';
 export const DEFAULT_WHATSAPP_DISPLAY = '01015550404';

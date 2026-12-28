@@ -6,7 +6,7 @@ React + TypeScript + Vite, static output for GitHub Pages. No backend.
 - Site: https://mostafadevelper.github.io/Wazzan-Website/
 - Light and Dark appearance (or follow the system), five accent themes, English and Arabic (RTL)
 - Application source: private repository `Wazzan` (never referenced by the site)
-- Downloads: public repository `Wazzan-Releases` (read through the public GitHub Releases API)
+- Downloads: GitHub Releases of this repository, `Wazzan-Website` (read through the public GitHub Releases API)
 
 ## Commands
 
@@ -47,7 +47,7 @@ good copy is used when GitHub fails or rate-limits.
 - A release is **stable** only if it is not flagged pre-release on GitHub **and** its version has no suffix such as
   `-rc.2`. Drafts are ignored. Pre-releases are listed on the Releases page only.
 - Until a stable release has a supported asset, the Download page shows **Coming soon**. A missing
-  `Wazzan-Releases` repository (HTTP 404) is treated the same way.
+  releases repository (HTTP 404) is treated the same way.
 - Asset URLs must be `https://github.com/<repo>/releases/download/...`, otherwise the asset is ignored.
 
 ### Asset naming (what the site recognises)
@@ -150,9 +150,13 @@ Dependencies point inward. Components only reach releases through use cases supp
 2. Set `VITE_BASE_PATH=/` and `VITE_SITE_URL=https://your.domain/` in the workflow `env:` block (and in `.env` locally). The sitemap, robots.txt, canonical URLs and
    router base are generated from these two values.
 
-## Publishing the first release (`Wazzan-Releases`)
+## Publishing the first release
 
-1. Create the **public** repository `Wazzan-Releases` (it only holds release assets and notes, no source).
-2. Create a release tagged `v1.0.0`, **not** marked pre-release, and attach the production builds and checksums.
+Releases are published as GitHub Releases of this repository (`Mostafadevelper/Wazzan-Website`).
+
+1. In Wazzan Control Center, finish a signed, Windows-validated **Production** release and choose **Publish Release**.
+   It creates the release tagged `v1.0.0`, **not** marked pre-release, with the production builds and their checksums.
+   Publishing adds only the release and its tag; it never changes the site's files, branches or workflows.
+2. A release can also be created by hand on GitHub with the same tag, assets and names.
 3. The Download page updates itself within 15 minutes (visitors with a fresh cache), no website change needed.
 Release candidates must be marked **pre-release** (or carry a `-rc` suffix) so they never appear as stable.

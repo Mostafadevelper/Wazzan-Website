@@ -46,6 +46,7 @@ describe('loadConfig', () => {
     expect(loadConfig({ VITE_RELEASES_REPO: 'acme/Releases' }).releasesRepo).toBe('acme/Releases');
   });
   it('falls back to the default for missing or malformed values', () => {
+    expect(DEFAULT_RELEASES_REPO).toBe('Mostafadevelper/Wazzan-Website');
     expect(loadConfig({}).releasesRepo).toBe(DEFAULT_RELEASES_REPO);
     expect(loadConfig({ VITE_RELEASES_REPO: 'not a repo' }).releasesRepo).toBe(DEFAULT_RELEASES_REPO);
     expect(loadConfig({ VITE_RELEASES_REPO: '../evil/x/y' }).releasesRepo).toBe(DEFAULT_RELEASES_REPO);

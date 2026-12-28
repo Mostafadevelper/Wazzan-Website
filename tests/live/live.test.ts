@@ -15,6 +15,6 @@ it.skipIf(!process.env.LIVE)('live: reads real releases and real asset URLs', as
     console.log(p.platform, 'HEAD', head.status);
     expect(head.ok).toBe(true);
   }
-  const missing = await new GetDownloadOverview(new GitHubReleaseRepository({ repo: 'Mostafadevelper/Wazzan-Releases', fetchFn: fetch })).execute();
-  console.log('Wazzan-Releases ->', missing.status);
+  const wazzan = await new GetDownloadOverview(new GitHubReleaseRepository({ repo: 'Mostafadevelper/Wazzan-Website', fetchFn: fetch })).execute();
+  console.log('Wazzan-Website ->', wazzan.status);
 }, 60000);

@@ -1,7 +1,7 @@
 import type { Release, ReleaseAsset } from '@/domain/entities/Release';
 import { classifyAsset } from '@/domain/services/assetClassifier';
 
-export const REPO = 'Mostafadevelper/Wazzan-Releases';
+export const REPO = 'Mostafadevelper/Wazzan-Website';
 
 export function asset(name: string, sizeBytes = 1024 * 1024, repo = REPO): ReleaseAsset {
   const { platform, kind } = classifyAsset(name);

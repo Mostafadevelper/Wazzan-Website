@@ -22,7 +22,7 @@ jobs:
     env:
       VITE_BASE_PATH: /Wazzan-Website/
       VITE_SITE_URL: https://mostafadevelper.github.io/Wazzan-Website/
-      VITE_RELEASES_REPO: Mostafadevelper/Wazzan-Releases
+      VITE_RELEASES_REPO: Mostafadevelper/Wazzan-Website
       VITE_COMPANY_NAME: ''
     steps:
       - uses: actions/checkout@v4
